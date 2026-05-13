@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "A puzzle game room",
+      "type": "object",
+      "properties": {
+        "image": { "type": "string", "description": "Base64 or URL of the puzzle image" },
+        "difficulty": {
+          "type": "object",
+          "properties": {
+            "rows": { "type": "number" },
+            "cols": { "type": "number" },
+            "targetCount": { "type": "number" }
+          },
+          "required": ["rows", "cols", "targetCount"]
+        },
+        "backgroundColor": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["image", "difficulty", "backgroundColor", "createdAt", "updatedAt"]
+    },
+    "Piece": {
+      "title": "Piece",
+      "description": "A single puzzle piece",
+      "type": "object",
+      "properties": {
+        "row": { "type": "number" },
+        "col": { "type": "number" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "isPlaced": { "type": "boolean" },
+        "top": { "type": "number" },
+        "right": { "type": "number" },
+        "bottom": { "type": "number" },
+        "left": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["row", "col", "x", "y", "isPlaced", "top", "right", "bottom", "left", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": "Room",
+      "description": "Collection of puzzle rooms"
+    },
+    "/rooms/{roomId}/pieces/{pieceId}": {
+      "schema": "Piece",
+      "description": "Subcollection of pieces for a specific room"
+    }
+  }
+}
